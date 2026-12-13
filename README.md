@@ -38,3 +38,7 @@ python -m http.server 8765 --directory docs
 ```
 
 Sonuçlar yalnızca bilgi amaçlıdır; tasarımda kontrol edilmelidir.
+
+## Lisans
+
+[MIT](LICENSE) © 2026 Tolga Yilmaz
