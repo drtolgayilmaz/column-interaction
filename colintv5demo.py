@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# N–M Etkileşim Diyagramı v2.1 (masaüstü)
+# N–M Etkileşim Diyagramı v2.1.1 (masaüstü)
 # Copyright (c) 2026 Tolga Yılmaz. Tüm hakları saklıdır. / All rights reserved.
 # Yazılı izin olmadan kopyalanamaz, değiştirilemez, yeniden yayımlanamaz. Bkz. LICENSE.
 
@@ -54,8 +54,10 @@ def steel_strain(d, c, h):
 
 def _plate(As_arr, d_arr, b, h):
     """Donatı katmanı, kesit genişliğinde t = As/b kalınlığında eşdeğer şerit kabul edilir.
-    Beton bloğu bu şeridi geçerken yer değiştiren beton sürekli düşülür (sıçrama olmaz)."""
-    t = np.maximum(As_arr / b, 1e-9)
+    Beton bloğu bu şeridi geçerken yer değiştiren beton sürekli düşülür (sıçrama olmaz).
+    Aynı seviyedeki satırlar tek şerittir: kalınlık toplam alandan bulunur, yoksa beton iki kez düşülür."""
+    level = (d_arr[:, None] == d_arr[None, :]) @ As_arr      # aynı seviyedeki toplam alan
+    t = np.maximum(level / b, 1e-9)
     lo = np.clip(d_arr - t / 2.0, 0.0, np.maximum(h - t, 0.0))
     return t, lo
 
@@ -319,7 +321,7 @@ C_COMP, C_TENS = "#2563eb", "#dc3545"                                         # 
 class NMApp(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("N–M Etkileşim Diyagramı v2.1 (TS500 / TBDY) · © 2026 Tolga Yılmaz")
+        self.title("N–M Etkileşim Diyagramı v2.1.1 (TS500 / TBDY) · © 2026 Tolga Yılmaz")
         self.geometry("1240x860")
         self.minsize(1100, 700)
 
@@ -369,7 +371,7 @@ class NMApp(tk.Tk):
         ttk.Button(bf, text="CSV Dışa Aktar", command=self._export_csv).pack(side=tk.LEFT, padx=4)
         ttk.Button(bf, text="Reset", command=self._reset_defaults).pack(side=tk.LEFT, padx=4)
 
-        ttk.Label(left, text="N–M Etkileşim Diyagramı v2.1", font=("Segoe UI", 11, "bold")).pack(anchor="w")
+        ttk.Label(left, text="N–M Etkileşim Diyagramı v2.1.1", font=("Segoe UI", 11, "bold")).pack(anchor="w")
         ttk.Label(left, text="Geliştiren: Tolga Yılmaz · © 2026, tüm hakları saklıdır").pack(anchor="w", pady=(0, 4))
 
         # Genel Girdiler
@@ -578,7 +580,8 @@ class NMApp(tk.Tk):
 
         def num(raw):
             try:
-                return float(str(raw).strip().replace(",", "."))
+                v = float(str(raw).strip().replace(",", "."))
+                return v if np.isfinite(v) else None
             except ValueError:
                 return None
 
@@ -767,7 +770,10 @@ class NMApp(tk.Tk):
         def _num(label, raw):
             s = str(raw).strip().replace(",", ".")
             try:
-                return float(s)
+                v = float(s)
+                if not np.isfinite(v):                      # "nan", "inf"
+                    raise ValueError
+                return v
             except ValueError:
                 errors.append(f"{label}: sayı değil ('{raw}')")
                 return None

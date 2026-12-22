@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  N–M Etkileşim Diyagramı v2.1
+  N–M Etkileşim Diyagramı v2.1.1
   Copyright (c) 2026 Tolga Yılmaz. Tüm hakları saklıdır. / All rights reserved.
   Yazılı izin olmadan kopyalanamaz, değiştirilemez, yeniden yayımlanamaz.
   Koşullar: https://github.com/drtolgayilmaz/column-interaction/blob/main/LICENSE
@@ -292,7 +292,7 @@
     <div class="logo">NM</div>
     <div>
       <h1>N–M Etkileşim Diyagramı</h1>
-      <p>Dikdörtgen betonarme kolon · TS500 / TBDY 2018 · v2.1</p>
+      <p>Dikdörtgen betonarme kolon · TS500 / TBDY 2018 · v2.1.1</p>
       <p class="author">Geliştiren: <b>Tolga Yılmaz</b></p>
     </div>
   </div>
@@ -426,7 +426,7 @@
     </p>
     <p class="foot">
       © 2026 Tolga Yılmaz. Tüm hakları saklıdır. Yazılı izin olmadan kopyalanamaz, değiştirilemez, yeniden yayımlanamaz ve ticari amaçla kullanılamaz.
-      Sonuçları kullanırken kaynak gösterin: Tolga Yılmaz, N–M Etkileşim Diyagramı v2.1.
+      Sonuçları kullanırken kaynak gösterin: Tolga Yılmaz, N–M Etkileşim Diyagramı v2.1.1.
       <a href="https://github.com/drtolgayilmaz/column-interaction/blob/main/LICENSE" target="_blank" rel="noopener">Lisans koşulları</a>
     </p>
   </main>
@@ -472,6 +472,12 @@ function steelStrain(d, c, h) {
   return c <= h ? EPS_CU * (c - d) / c : EPS_C0 * (c - d) / (c - h / 3);
 }
 
+// Aynı seviyedeki satırlar tek şerittir: kalınlık toplam alandan bulunur, yoksa beton iki kez düşülür.
+function levelArea(As, xi, i) {
+  let A = 0;
+  for (let j = 0; j < As.length; j++) if (xi[j] === xi[i]) A += As[j];
+  return A;
+}
 // Donatı katmanı, kesit genişliğinde t = As/b kalınlığında eşdeğer şerit; yer değiştiren beton sürekli düşülür.
 function plate(As, d, b, h) {
   const t = Math.max(As / b, 1e-9);
@@ -488,7 +494,7 @@ function nmForC(cdh, p, xi, fcd, fyd, k1) {
   for (let i = 0; i < As.length; i++) {
     const d = h / 2 - xi[i];
     const sig = Math.max(-fyd, Math.min(fyd, E * steelStrain(d, c, h)));
-    const { t, lo } = plate(As[i], d, b, h);
+    const { t, lo } = plate(levelArea(As, xi, i), d, b, h);
     const frac = Math.max(0, Math.min(1, (a - lo) / t));   // katmanın blok içinde kalan oranı
     const F = As[i] * (sig - k3 * fcd * frac) / 1000;      // kN, yer değiştiren beton düşülmüş
     Fs += F;
@@ -509,7 +515,7 @@ function branch(p, xi, fcd, fyd, k1) {
   const brk = [1 / k1];                                   // blok kesiti doldurur
   xi.forEach((x, i) => {
     const d = h / 2 - x;
-    const { t, lo } = plate(As[i], d, b, h);
+    const { t, lo } = plate(levelArea(As, xi, i), d, b, h);
     brk.push(lo / k1 / h, (lo + t) / k1 / h);           // blok donatı şeridine girer / geçer
     if (ey < EPS_CU) brk.push(EPS_CU * d / (EPS_CU - ey) / h);   // c ≤ h, basınçta akma
     brk.push(EPS_CU * d / (EPS_CU + ey) / h);             // c ≤ h, çekmede akma
@@ -595,7 +601,7 @@ function sectionState(c, s, p, res) {
   const layers = As.map((A, i) => {
     const d = h / 2 - xi[i], eps = steelStrain(d, c, h);
     const sig = Math.max(-fyd, Math.min(fyd, E * eps));
-    const { t, lo } = plate(A, d, b, h);
+    const { t, lo } = plate(levelArea(As, xi, i), d, b, h);
     const frac = Math.max(0, Math.min(1, (a - lo) / t));
     return { d, eps, sig, F: A * (sig - k3 * fcd * frac) / 1000 };
   });

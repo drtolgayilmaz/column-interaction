@@ -1,4 +1,4 @@
-# N–M Etkileşim Diyagramı (v2.1)
+# N–M Etkileşim Diyagramı (v2.1.1)
 
 **Geliştiren: Tolga Yılmaz**
 
@@ -21,7 +21,7 @@ Kurulum gerekmez, tarayıcıda çalışır.
 - c ≤ h iken basınç yüzünde ε_cu = 0,003 alınır.
 - c > h iken birim deformasyon doğrusu, basınç yüzünden h/3 derinlikteki noktada ε = 0,002 sabit kalacak şekilde döner (pivot). Saf eksenel basınçta her noktada 0,002 olur.
 - Çelik elasto-plastik kabul edilir (E_s, f_yd).
-- Basınç bloğu içindeki donatının yer değiştirdiği beton düşülür. Her katman, t = A_s/b kalınlığında bir şerit olarak modellenir.
+- Basınç bloğu içindeki donatının yer değiştirdiği beton düşülür. Her katman, t = A_s/b kalınlığında bir şerit olarak modellenir; aynı konumdaki satırlar tek şerit sayılır.
 - Diyagram kapalıdır. M⁺ tarafında +h/2 (üst) yüzü, M⁻ tarafında −h/2 (alt) yüzü basınçtadır.
 - Çizilen sınırlar:
   - TS500: N = 0,9·f_cd·A_c
@@ -55,6 +55,6 @@ Sonuçlar yalnızca bilgi amaçlıdır; tasarımda kontrol edilmelidir.
 
 Resmî site kişisel, eğitim ve akademik amaçla ücretsiz kullanılabilir; sonuçlarda kaynak gösterilmesi zorunludur. Ticari kullanım yazılı izne bağlıdır. Yazılı izin olmadan kod ve arayüz kopyalanamaz, değiştirilemez, başka yerde yayımlanamaz ve türetilmiş çalışma yapılamaz.
 
-Kaynak gösterimi: Tolga Yılmaz, *N–M Etkileşim Diyagramı v2.1*, 2026, https://drtolgayilmaz.github.io/column-interaction/
+Kaynak gösterimi: Tolga Yılmaz, *N–M Etkileşim Diyagramı v2.1.1*, 2026, https://drtolgayilmaz.github.io/column-interaction/
 
 Ayrıntılar: [LICENSE](LICENSE).
