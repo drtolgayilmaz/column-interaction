@@ -1,4 +1,6 @@
-# N–M Etkileşim Diyagramı (v2.0)
+# N–M Etkileşim Diyagramı (v2.1)
+
+**Geliştiren: Tolga Yilmaz**
 
 Dikdörtgen betonarme kolon için N–M etkileşim diyagramı (TS500 / TBDY 2018).
 
@@ -47,4 +49,8 @@ Sonuçlar yalnızca bilgi amaçlıdır; tasarımda kontrol edilmelidir.
 
 © 2026 Tolga Yilmaz. **Tüm hakları saklıdır.** Bu yazılım açık kaynak değildir.
 
-Resmî siteyi kullanmak ve sonuçlarını kaynak göstererek paylaşmak serbesttir. Yazılı izin olmadan kod kopyalanamaz, değiştirilemez, başka yerde yayımlanamaz ve türetilmiş çalışma yapılamaz. Ayrıntılar: [LICENSE](LICENSE).
+Resmî site kişisel, eğitim ve akademik amaçla ücretsiz kullanılabilir; sonuçlarda kaynak gösterilmesi zorunludur. Ticari kullanım yazılı izne bağlıdır. Yazılı izin olmadan kod ve arayüz kopyalanamaz, değiştirilemez, başka yerde yayımlanamaz ve türetilmiş çalışma yapılamaz.
+
+Kaynak gösterimi: Tolga Yilmaz, *N–M Etkileşim Diyagramı v2.1*, 2026, https://drtolgayilmaz.github.io/column-interaction/
+
+Ayrıntılar: [LICENSE](LICENSE).

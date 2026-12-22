@@ -1,66 +1,94 @@
 N–M Etkileşim Diyagramı (column-interaction)
+Yazar ve hak sahibi: Tolga Yilmaz
 Telif Hakkı (c) 2026 Tolga Yilmaz. Tüm hakları saklıdır.
 
-Bu metin, sürüm 2.0 ve sonrasındaki bütün dosyalar için geçerlidir (kaynak kod,
-arayüz tasarımı, çizimler, metinler ve belgeler; bundan sonra "Yazılım").
-Yazılım açık kaynak değildir. Kaynak kodun herkese açık bir depoda görülebilmesi,
-aşağıda açıkça verilenler dışında hiçbir hak vermez.
+Bu metin, sürüm 2.1 ve sonrasındaki bütün dosyalar için geçerlidir: kaynak kod,
+arayüz tasarımı, çizimler, metinler ve belgeler (bundan sonra "Yazılım").
+Yazılım açık kaynak değildir. Kaynak kodun herkese açık bir depoda görülebilmesi
+kullanım, kopyalama veya değiştirme izni anlamına gelmez. Aşağıda açıkça
+verilmeyen bütün haklar saklıdır.
 
 1. İZİN VERİLENLER
    a) Yazılımın resmî sitesini (https://drtolgayilmaz.github.io/column-interaction/)
-      tarayıcıda ücretsiz kullanmak; elde edilen sonuç, grafik ve CSV çıktılarını
-      ders, araştırma ve proje çalışmalarında kaynak göstererek kullanmak.
-   b) Kaynak kodu GitHub üzerinde okumak ve GitHub Hizmet Koşulları'nın herkese açık
-      depolar için kullanıcılara tanıdığı görüntüleme ve GitHub içinde çatallama
-      (fork) haklarını kullanmak.
-   c) Resmî siteye bağlantı vermek.
+      tarayıcıda kişisel, eğitim ve akademik amaçla ücretsiz kullanmak.
+   b) Elde edilen sonuç, grafik ve CSV çıktılarını, 2. maddedeki kaynak gösterme
+      koşuluna uyarak bu amaçlarla kullanmak ve paylaşmak.
+   c) Kaynak kodu GitHub üzerinde okumak ve GitHub Hizmet Koşulları'nın herkese açık
+      depolar için tanıdığı görüntüleme ve GitHub içinde çatallama (fork) haklarını
+      kullanmak. Çatallanan kopya için bunun ötesinde hiçbir hak doğmaz.
+   d) Resmî siteye bağlantı vermek.
+   Bu izinler kişiseldir, devredilemez ve alt lisansa konu edilemez.
 
-2. YAZILI İZİN OLMADAN YASAK OLANLAR
-   a) Yazılımı veya herhangi bir bölümünü kopyalamak, çoğaltmak, indirip dağıtmak,
-      başka bir sitede, depoda veya sunucuda yayımlamak.
-   b) Yazılımı değiştirmek, başka bir dile veya ortama çevirmek, ondan türetilmiş
-      eser oluşturmak ya da kodunu başka bir yazılıma katmak. Kodun otomatik
-      araçlarla yeniden yazdırılması da bu kapsamdadır.
-   c) Yazılımı satmak, kiralamak, alt lisans vermek veya ticari bir ürün ya da
-      hizmetin parçası yapmak.
-   d) Yazar adını, telif bildirimini veya bu lisansı kaldırmak ya da değiştirmek;
-      Yazılımı başkasının eseri gibi göstermek.
+2. KAYNAK GÖSTERME ZORUNLULUĞU
+   Çıktıların kullanıldığı her yayın, ders notu, rapor, sunum ve ödevde şu bilgi
+   görünür biçimde yer alır:
+      Tolga Yilmaz, N–M Etkileşim Diyagramı v2.1, 2026,
+      https://drtolgayilmaz.github.io/column-interaction/
+   Grafiklerdeki yazar adı silinemez, kırpılamaz ve örtülemez.
 
-3. İZİN İSTEME
-   İzin yalnızca yazılı olarak ve telif hakkı sahibi tarafından verilir. Başvuru:
-   https://github.com/drtolgayilmaz
+3. ÖNCEDEN YAZILI İZİN OLMADAN YASAK OLANLAR
+   a) Yazılımın tamamını veya bir bölümünü kopyalamak, çoğaltmak, dağıtmak; başka
+      bir sitede, depoda, sunucuda, uygulamada veya ders platformunda yayımlamak.
+   b) Yazılımı değiştirmek, uyarlamak, başka bir programlama diline veya ortama
+      çevirmek, ondan türetilmiş eser oluşturmak ya da kodunu başka bir yazılıma
+      katmak. Kodun yapay zekâ veya başka otomatik araçlarla dönüştürülmesi ya da
+      yeniden yazdırılması da bu kapsamdadır.
+   c) Arayüzün özgün tasarımını, çizimlerini ve metinlerini kopyalamak.
+   d) Resmî siteyi başka bir sayfanın içine gömmek (iframe vb.) veya başka bir ürün
+      ya da hizmet gibi sunmak.
+   e) Yazılımı ticari amaçla kullanmak; satmak, kiralamak, ücretli bir eğitimin,
+      ürünün veya hizmetin parçası yapmak.
+   f) Yazılımı yapay zekâ modellerinin eğitiminde veya veri kümelerinde kullanmak.
+   g) Yazar adını, telif bildirimini veya bu lisansı kaldırmak, gizlemek ya da
+      değiştirmek; Yazılımı başkasının eseri gibi göstermek veya üzerine başka bir
+      lisans koymak.
 
-4. ÖNCEKİ SÜRÜM
+4. İZİN İSTEME
+   İzin yalnızca hak sahibi tarafından, önceden ve yazılı olarak verilir; yalnızca
+   izinde belirtilen kişi, amaç ve süre için geçerlidir. Yanıt verilmemesi izin
+   sayılmaz. Başvuru: https://github.com/drtolgayilmaz
+
+5. ÖNCEKİ SÜRÜMLER
+   Sürüm 2.0 kendi içindeki lisans metnine tabidir; o sürümün de tüm hakları saklıdır.
    f30cfe2 numaralı commit MIT Lisansı ile yayımlanmıştı. O sürümü edinenlerin MIT
    hakları sürer; ancak MIT Lisansı da "Copyright (c) 2026 Tolga Yilmaz" bildiriminin
    ve izin metninin bütün kopyalarda ve önemli bölümlerde korunmasını şart koşar.
    MIT Lisansı sürüm 2.0 ve sonrasında eklenen veya değiştirilen kod için geçerli
    değildir.
 
-5. ÜÇÜNCÜ TARAF BİLEŞENLER
+6. ÜÇÜNCÜ TARAF BİLEŞENLER
    Plotly.js, SheetJS ve Python kütüphaneleri kendi lisanslarına tabidir ve bu depoda
    dağıtılmaz.
 
-6. İHLAL
-   Bu koşullara uyulmaması verilen izinleri kendiliğinden sona erdirir. 5846 sayılı
-   Fikir ve Sanat Eserleri Kanunu ile ilgili diğer mevzuattan doğan haklar saklıdır.
+7. İHLAL
+   Bu koşullardan herhangi birine uyulmaması, verilen bütün izinleri bildirime gerek
+   olmaksızın kendiliğinden sona erdirir. İhlal eden, Yazılımın elindeki ve yayımladığı
+   bütün kopyalarını derhal kaldırmakla yükümlüdür. Hak sahibinin 5846 sayılı Fikir ve
+   Sanat Eserleri Kanunu ile ilgili diğer mevzuattan doğan hukuki ve cezai başvuru
+   hakları ile yayının kaldırılmasını isteme hakkı saklıdır.
    Kanunun açıkça tanıdığı ve sözleşmeyle kaldırılamayan kullanım hakları etkilenmez.
 
-7. SORUMLULUK REDDİ
+8. UYGULANACAK HUKUK
+   Bu lisansa Türkiye Cumhuriyeti hukuku uygulanır.
+
+9. SORUMLULUK REDDİ
    Yazılım "olduğu gibi" sunulur; doğruluk ve belirli bir amaca uygunluk dahil hiçbir
    garanti verilmez. Sonuçlar bilgi amaçlıdır ve tasarımda bağımsız olarak kontrol
    edilmelidir. Yasanın izin verdiği ölçüde, Yazılımın kullanımından doğan zararlardan
-   telif hakkı sahibi sorumlu değildir.
+   hak sahibi sorumlu değildir.
 
 -------------------------------------------------------------------------------
 ENGLISH SUMMARY (the Turkish text above prevails)
 
-Copyright (c) 2026 Tolga Yilmaz. All rights reserved.
-This software is NOT open source. You may use the official website, cite its results,
-link to it, and read the source on GitHub (including the viewing and in-GitHub forking
-rights granted by GitHub's Terms of Service). You may not copy, redistribute, re-host,
-modify, translate, create derivative works from, sublicense or sell the software or any
-part of it, nor remove the author's name or this notice, without prior written
-permission. Commit f30cfe2 was released under the MIT License and remains so; the MIT
-License does not cover anything added or changed in version 2.0 or later. The software
-is provided "as is", without warranty of any kind.
+Author and copyright holder: Tolga Yilmaz. Copyright (c) 2026. All rights reserved.
+This software is NOT open source. You may use the official website free of charge for
+personal, educational and academic purposes, share its results with visible attribution
+to Tolga Yilmaz, link to it, and read the source on GitHub (including the viewing and
+in-GitHub forking rights granted by GitHub's Terms of Service). Without prior written
+permission you may not: copy, redistribute, re-host or embed it; modify, translate or
+adapt it, including by automated or AI tools; create derivative works; copy its
+interface design; use it commercially; use it to train AI models; or remove the author's
+name or this notice. Any breach terminates all permissions automatically. Version 2.0 is
+governed by its own licence text. Commit f30cfe2 was released under the MIT License and
+remains so; the MIT License does not cover anything added or changed in version 2.0 or
+later. The software is provided "as is", without warranty of any kind. Turkish law applies.

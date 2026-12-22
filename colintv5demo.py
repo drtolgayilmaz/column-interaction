@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# N–M Etkileşim Diyagramı v2.0 (masaüstü)
+# N–M Etkileşim Diyagramı v2.1 (masaüstü)
 # Copyright (c) 2026 Tolga Yilmaz. Tüm hakları saklıdır. / All rights reserved.
 # Yazılı izin olmadan kopyalanamaz, değiştirilemez, yeniden yayımlanamaz. Bkz. LICENSE.
 
@@ -319,9 +319,9 @@ C_COMP, C_TENS = "#2563eb", "#dc3545"                                         # 
 class NMApp(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("N–M Etkileşim Diyagramı v2.0 (TS500 / TBDY) · © 2026 Tolga Yilmaz")
+        self.title("N–M Etkileşim Diyagramı v2.1 (TS500 / TBDY) · © 2026 Tolga Yilmaz")
         self.geometry("1240x860")
-        self.minsize(1100, 820)
+        self.minsize(1100, 700)
 
         self._build_vars()
         self._build_layout()
@@ -362,6 +362,15 @@ class NMApp(tk.Tk):
     def _build_layout(self):
         left = ttk.Frame(self, padding=(6 if COMPACT_UI else 8))
         left.pack(side=tk.LEFT, fill=tk.Y)
+
+        bf = ttk.Frame(left)
+        bf.pack(side=tk.BOTTOM, fill=tk.X, pady=(4, 0))   # önce yerleşir: alçak ekranda düğmeler kaybolmaz
+        ttk.Button(bf, text="Hesapla & Çiz", command=self._draw).pack(side=tk.LEFT, padx=4)
+        ttk.Button(bf, text="CSV Dışa Aktar", command=self._export_csv).pack(side=tk.LEFT, padx=4)
+        ttk.Button(bf, text="Reset", command=self._reset_defaults).pack(side=tk.LEFT, padx=4)
+
+        ttk.Label(left, text="N–M Etkileşim Diyagramı v2.1", font=("Segoe UI", 11, "bold")).pack(anchor="w")
+        ttk.Label(left, text="Geliştiren: Tolga Yilmaz · © 2026, tüm hakları saklıdır").pack(anchor="w", pady=(0, 4))
 
         # Genel Girdiler
         gf = ttk.LabelFrame(left, text="Genel Girdiler")
@@ -437,7 +446,7 @@ class NMApp(tk.Tk):
         # Girilen donatının ölçekli çizimi (yazdıkça güncellenir)
         pf = ttk.LabelFrame(left, text="Donatı Yerleşimi")
         pf.pack(fill=tk.X, pady=(0, 6 if COMPACT_UI else 8))
-        self.preview = tk.Canvas(pf, height=200, width=300, bg="white", highlightthickness=0)
+        self.preview = tk.Canvas(pf, height=165, width=300, bg="white", highlightthickness=0)
         self.preview.pack(fill=tk.X, padx=6, pady=(2, 0))
         self.preview.bind("<Configure>", lambda e: self._draw_rebar_preview())
         self.preview_note = ttk.Label(pf, text="", font=("Segoe UI", 8))
@@ -468,12 +477,6 @@ class NMApp(tk.Tk):
         ttk.Checkbutton(of, text="TBDY  N=0.4 fck·b·h", variable=self.show_TB).pack(anchor="w", padx=6)
         ttk.Checkbutton(of, text="e_min = 15 + 0.03 h", variable=self.show_em).pack(anchor="w", padx=6)
 
-        bf = ttk.Frame(left)
-        bf.pack(fill=tk.X, pady=((2 if COMPACT_UI else 4), 0))
-        ttk.Button(bf, text="Hesapla & Çiz", command=self._draw).pack(side=tk.LEFT, padx=4)
-        ttk.Button(bf, text="CSV Dışa Aktar", command=self._export_csv).pack(side=tk.LEFT, padx=4)
-        ttk.Button(bf, text="Reset", command=self._reset_defaults).pack(side=tk.LEFT, padx=4)
-
         # Sağ taraf: grafik
         right = ttk.Frame(self, padding=(0, 8, 8, 8))
         right.pack(side=tk.RIGHT, fill=tk.BOTH, expand=True)
@@ -501,7 +504,7 @@ class NMApp(tk.Tk):
         head = ttk.Frame(self.donati_inner)
         head.pack(fill=tk.X, padx=6, pady=(2 if COMPACT_UI else 4, 0))
         ttk.Label(head, text="#", width=3).grid(row=0, column=0)
-        for col, txt in enumerate(["Adet", "Çap φ (mm)", "x (mm)"], start=1):
+        for col, txt in enumerate(["Adet", "φ (mm)", "x (mm)"], start=1):
             ttk.Label(head, text=txt, width=10).grid(row=0, column=col)
 
         try:
@@ -590,7 +593,7 @@ class NMApp(tk.Tk):
                 rows.append((i, *v))
         bars, tight = bar_layout(rows, b, h)
 
-        W, H = max(cv.winfo_width(), 200), 200
+        W, H = max(cv.winfo_width(), 200), 165
         k = min((W - 130) / b, (H - 40) / h)
         w, hh = b * k, h * k
         x0, y0 = (W - 50 - w) / 2, (H - hh) / 2
@@ -884,6 +887,8 @@ class NMApp(tk.Tk):
         else:
             self.M2N_res_var.set("—")
 
+        self.ax.text(0.995, 0.015, "© 2026 Tolga Yilmaz", transform=self.ax.transAxes,
+                     ha="right", va="bottom", fontsize=8, color="0.4")
         self.ax.set_title("N–M Etkileşim Diyagramı", pad=8)
         self.ax.set_xlabel("M (kN·m)")
         self.ax.set_ylabel("N (kN)")
