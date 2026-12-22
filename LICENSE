@@ -1,21 +1,66 @@
-MIT License
+N–M Etkileşim Diyagramı (column-interaction)
+Telif Hakkı (c) 2026 Tolga Yilmaz. Tüm hakları saklıdır.
 
-Copyright (c) 2026 Tolga Yilmaz
+Bu metin, sürüm 2.0 ve sonrasındaki bütün dosyalar için geçerlidir (kaynak kod,
+arayüz tasarımı, çizimler, metinler ve belgeler; bundan sonra "Yazılım").
+Yazılım açık kaynak değildir. Kaynak kodun herkese açık bir depoda görülebilmesi,
+aşağıda açıkça verilenler dışında hiçbir hak vermez.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. İZİN VERİLENLER
+   a) Yazılımın resmî sitesini (https://drtolgayilmaz.github.io/column-interaction/)
+      tarayıcıda ücretsiz kullanmak; elde edilen sonuç, grafik ve CSV çıktılarını
+      ders, araştırma ve proje çalışmalarında kaynak göstererek kullanmak.
+   b) Kaynak kodu GitHub üzerinde okumak ve GitHub Hizmet Koşulları'nın herkese açık
+      depolar için kullanıcılara tanıdığı görüntüleme ve GitHub içinde çatallama
+      (fork) haklarını kullanmak.
+   c) Resmî siteye bağlantı vermek.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. YAZILI İZİN OLMADAN YASAK OLANLAR
+   a) Yazılımı veya herhangi bir bölümünü kopyalamak, çoğaltmak, indirip dağıtmak,
+      başka bir sitede, depoda veya sunucuda yayımlamak.
+   b) Yazılımı değiştirmek, başka bir dile veya ortama çevirmek, ondan türetilmiş
+      eser oluşturmak ya da kodunu başka bir yazılıma katmak. Kodun otomatik
+      araçlarla yeniden yazdırılması da bu kapsamdadır.
+   c) Yazılımı satmak, kiralamak, alt lisans vermek veya ticari bir ürün ya da
+      hizmetin parçası yapmak.
+   d) Yazar adını, telif bildirimini veya bu lisansı kaldırmak ya da değiştirmek;
+      Yazılımı başkasının eseri gibi göstermek.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+3. İZİN İSTEME
+   İzin yalnızca yazılı olarak ve telif hakkı sahibi tarafından verilir. Başvuru:
+   https://github.com/drtolgayilmaz
+
+4. ÖNCEKİ SÜRÜM
+   f30cfe2 numaralı commit MIT Lisansı ile yayımlanmıştı. O sürümü edinenlerin MIT
+   hakları sürer; ancak MIT Lisansı da "Copyright (c) 2026 Tolga Yilmaz" bildiriminin
+   ve izin metninin bütün kopyalarda ve önemli bölümlerde korunmasını şart koşar.
+   MIT Lisansı sürüm 2.0 ve sonrasında eklenen veya değiştirilen kod için geçerli
+   değildir.
+
+5. ÜÇÜNCÜ TARAF BİLEŞENLER
+   Plotly.js, SheetJS ve Python kütüphaneleri kendi lisanslarına tabidir ve bu depoda
+   dağıtılmaz.
+
+6. İHLAL
+   Bu koşullara uyulmaması verilen izinleri kendiliğinden sona erdirir. 5846 sayılı
+   Fikir ve Sanat Eserleri Kanunu ile ilgili diğer mevzuattan doğan haklar saklıdır.
+   Kanunun açıkça tanıdığı ve sözleşmeyle kaldırılamayan kullanım hakları etkilenmez.
+
+7. SORUMLULUK REDDİ
+   Yazılım "olduğu gibi" sunulur; doğruluk ve belirli bir amaca uygunluk dahil hiçbir
+   garanti verilmez. Sonuçlar bilgi amaçlıdır ve tasarımda bağımsız olarak kontrol
+   edilmelidir. Yasanın izin verdiği ölçüde, Yazılımın kullanımından doğan zararlardan
+   telif hakkı sahibi sorumlu değildir.
+
+-------------------------------------------------------------------------------
+ENGLISH SUMMARY (the Turkish text above prevails)
+
+Copyright (c) 2026 Tolga Yilmaz. All rights reserved.
+This software is NOT open source. You may use the official website, cite its results,
+link to it, and read the source on GitHub (including the viewing and in-GitHub forking
+rights granted by GitHub's Terms of Service). You may not copy, redistribute, re-host,
+modify, translate, create derivative works from, sublicense or sell the software or any
+part of it, nor remove the author's name or this notice, without prior written
+permission. Commit f30cfe2 was released under the MIT License and remains so; the MIT
+License does not cover anything added or changed in version 2.0 or later. The software
+is provided "as is", without warranty of any kind.

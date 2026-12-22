@@ -1,9 +1,17 @@
 <!DOCTYPE html>
+<!--
+  N–M Etkileşim Diyagramı v2.0
+  Copyright (c) 2026 Tolga Yilmaz. Tüm hakları saklıdır. / All rights reserved.
+  Yazılı izin olmadan kopyalanamaz, değiştirilemez, yeniden yayımlanamaz.
+  Koşullar: https://github.com/drtolgayilmaz/column-interaction/blob/main/LICENSE
+-->
 <html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>N–M Etkileşim Diyagramı · TS500 / TBDY</title>
+<meta name="author" content="Tolga Yilmaz">
+<meta name="copyright" content="© 2026 Tolga Yilmaz. Tüm hakları saklıdır.">
 <meta name="description" content="Dikdörtgen betonarme kolon için N–M etkileşim diyagramı (TS500 / TBDY).">
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
 <style>
@@ -112,7 +120,7 @@
   }
   aside, .content { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
   @media (max-width: 980px) {
-    .app { grid-template-columns: 1fr; padding: 16px; }
+    .app { grid-template-columns: minmax(0, 1fr); padding: 16px; }
     header { padding: 12px 16px; }
   }
 
@@ -147,7 +155,7 @@
 
   /* ---------- Rebar table ---------- */
   .rebar-head, .rebar-row {
-    display: grid; grid-template-columns: 26px minmax(0, 1fr) minmax(0, 1fr) 28px; gap: 8px; align-items: center;
+    display: grid; grid-template-columns: 22px minmax(0, .8fr) minmax(0, .9fr) minmax(0, 1.1fr) 44px 26px; gap: 6px; align-items: center;
   }
   .rebar-head { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; padding: 0 0 6px; }
   .rebar-list { display: flex; flex-direction: column; gap: 6px; max-height: 300px; overflow-y: auto; overflow-x: hidden; padding-right: 2px; }
@@ -155,6 +163,10 @@
     font-size: 11px; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums;
     background: var(--panel-2); border-radius: 6px; padding: 3px 0;
   }
+  .rebar-row .input input { padding: 7px 8px; }
+  .rebar-row .as { font-size: 12px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+  .rebar-head span:nth-child(5) { text-align: right; }
+  .rebar-head .phi { text-transform: none; }
   .rebar-tools { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
   .rebar-sum { margin-top: 10px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; }
   .rebar-sum b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -193,7 +205,7 @@
   .chart-fallback { padding: 40px; text-align: center; color: var(--muted); }
 
   .row2 { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; }
-  @media (max-width: 1200px) { .row2 { grid-template-columns: 1fr; } }
+  @media (max-width: 1200px) { .row2 { grid-template-columns: minmax(0, 1fr); } }
 
   /* ---------- Query ---------- */
   .query { display: grid; grid-template-columns: 1fr; gap: 14px; }
@@ -208,10 +220,47 @@
   .chip.muted { color: var(--muted); }
   .chip b { font-weight: 600; }
 
-  /* ---------- Section ---------- */
-  .section-wrap { display: grid; place-items: center; }
-  #section { width: 100%; max-width: 340px; height: auto; }
-  #section text { fill: var(--muted); font: 11px "Inter", "Segoe UI", system-ui, sans-serif; }
+  /* ---------- Kesit çizimleri ---------- */
+  .rebar-draw { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .rebar-draw svg { display: block; width: 100%; height: auto; }
+  .draw-note { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+  svg.draw text { fill: var(--muted); font: 11px "Inter", "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  svg.draw text.strong { fill: var(--text); font-weight: 600; }
+
+  /* ---------- Kesit durumu ---------- */
+  .viz { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; }
+  @media (max-width: 1550px) { .viz { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } }
+  @media (max-width: 1360px) { .viz { grid-template-columns: minmax(0, 1fr); } #chart { height: 440px; } }
+  .chart-wrap { position: relative; }
+  .cursor {
+    position: absolute; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
+    background: var(--c-curve); border: 2px solid var(--panel); box-shadow: 0 0 0 2px var(--c-curve);
+    pointer-events: none; z-index: 2;
+  }
+  .cursor.pinned { background: var(--text); box-shadow: 0 0 0 2px var(--text); }
+  .cursor-tip {
+    position: absolute; left: 0; top: 0; pointer-events: none; z-index: 3; white-space: nowrap;
+    background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px;
+    box-shadow: var(--shadow); padding: 6px 9px; font-size: 12px; line-height: 1.5; font-variant-numeric: tabular-nums;
+  }
+  .state-scroll { overflow-x: auto; }
+  .state-scroll svg { display: block; width: 100%; height: auto; }
+  @media (max-width: 560px) { .state-scroll svg { min-width: 480px; } }
+  .state-slider { display: block; width: 100%; margin: 10px 0 2px; accent-color: var(--accent); }
+  .slider-ends { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+  .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px 12px; margin-top: 12px; }
+  .readout div { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .readout span { display: block; font-size: 11.5px; font-weight: 500; color: var(--muted); }
+  .readout .wide { grid-column: 1 / -1; }
+  .table-scroll { overflow: auto; max-height: 320px; }
+  table.layers { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  table.layers th { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+  table.layers th, table.layers td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  table.layers th:first-child, table.layers td:first-child { text-align: left; padding-left: 0; }
+  table.layers tr:last-child td { border-bottom: 0; font-weight: 600; }
+  table.layers .dot { margin-right: 6px; }
+  button.chip { font-family: inherit; color: inherit; cursor: pointer; }
+  button.chip:hover { border-color: var(--accent); }
 
   /* ---------- Alerts / toast ---------- */
   .alert {
@@ -230,6 +279,7 @@
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
   .foot { color: var(--muted); font-size: 12px; line-height: 1.6; padding: 4px 4px 0; }
+  .foot a { color: inherit; }
   .foot code { background: var(--panel-2); padding: 1px 5px; border-radius: 5px; font-size: 11.5px; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 </style>
@@ -241,7 +291,7 @@
     <div class="logo">NM</div>
     <div>
       <h1>N–M Etkileşim Diyagramı</h1>
-      <p>Dikdörtgen betonarme kolon · TS500 / TBDY 2018</p>
+      <p>Dikdörtgen betonarme kolon · TS500 / TBDY 2018 · v2.0</p>
     </div>
   </div>
   <div class="actions">
@@ -274,14 +324,14 @@
         <span class="hint" id="rowCount"></span>
       </div>
       <div class="card-b">
-        <div class="rebar-head"><span>#</span><span>As (mm²)</span><span>x (mm)</span><span></span></div>
+        <div class="rebar-head"><span>#</span><span>Adet</span><span class="phi">Çap φ (mm)</span><span class="phi">x (mm)</span><span class="phi">As</span><span></span></div>
         <div class="rebar-list" id="rebarList"></div>
         <div class="rebar-tools">
           <button class="btn sm" id="btnAddRow">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
             Katman ekle
           </button>
-          <button class="btn sm" id="btnImport" title="A sütunu = As, B sütunu = x (başlıksız)">
+          <button class="btn sm" id="btnImport" title="A sütunu = adet, B sütunu = çap (mm), C sütunu = x (mm)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="m9 13 6 6M15 13l-6 6"/></svg>
             Excel / CSV'den oku
           </button>
@@ -290,6 +340,10 @@
         <div class="rebar-sum">
           <span>ΣAs = <b id="sumAs">—</b> mm²</span>
           <span>ρ = <b id="rho">—</b></span>
+        </div>
+        <div class="rebar-draw">
+          <svg id="rebarSvg" class="draw" viewBox="0 0 320 260" role="img" aria-label="Donatı yerleşimi"></svg>
+          <p class="draw-note" id="rebarNote"></p>
         </div>
       </div>
     </section>
@@ -313,9 +367,25 @@
 
     <div class="metrics" id="metrics"></div>
 
-    <section class="card chart-card">
-      <div id="chart"></div>
-    </section>
+    <div class="viz">
+      <section class="card chart-card">
+        <div class="chart-wrap" id="chartWrap">
+          <div id="chart"></div>
+          <div class="cursor" id="cursor" hidden></div>
+          <div class="cursor-tip" id="cursorTip" hidden></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-h"><h2>Kesit Durumu</h2><span class="hint" id="stateHint"></span></div>
+        <div class="card-b">
+          <div class="state-scroll"><svg id="stateSvg" class="draw" viewBox="0 0 560 330" role="img" aria-label="Kesit, birim şekil değiştirme ve gerilme bloğu"></svg></div>
+          <input class="state-slider" id="stateSlider" type="range" min="0" max="1000" step="1" aria-label="Eğri üzerindeki konum">
+          <div class="slider-ends"><span>saf basınç</span><span>M⁺</span><span>saf çekme</span><span>M⁻</span><span>saf basınç</span></div>
+          <div class="readout" id="stateRead"></div>
+        </div>
+      </section>
+    </div>
 
     <div class="row2">
       <section class="card">
@@ -339,8 +409,8 @@
       </section>
 
       <section class="card">
-        <div class="card-h"><h2>Kesit</h2><span class="hint" id="sectionHint">Basınç yüzü üstte</span></div>
-        <div class="card-b section-wrap"><svg id="section" viewBox="0 0 320 300" role="img" aria-label="Kesit çizimi"></svg></div>
+        <div class="card-h"><h2>Seçili Noktada Katman Kuvvetleri</h2><span class="hint">basınç +, çekme −</span></div>
+        <div class="card-b"><div class="table-scroll"><table class="layers" id="layerTable"></table></div></div>
       </section>
     </div>
 
@@ -351,6 +421,10 @@
       beton düşülür (katman, t = A<sub>s</sub>/b kalınlığında şerit kabul edilir). <code>x</code> kesit merkezinden ölçülür;
       M⁺ tarafında +h/2 (üst), M⁻ tarafında −h/2 (alt) yüzü basınçtadır.
       Sonuçlar yalnızca bilgi amaçlıdır; tasarımda kontrol edilmelidir.
+    </p>
+    <p class="foot">
+      © 2026 Tolga Yilmaz. Tüm hakları saklıdır. Yazılı izin olmadan kopyalanamaz, değiştirilemez ve yeniden yayımlanamaz.
+      <a href="https://github.com/drtolgayilmaz/column-interaction/blob/main/LICENSE" target="_blank" rel="noopener">Lisans koşulları</a>
     </p>
   </main>
 </div>
@@ -366,7 +440,7 @@
 const MAX_ROWS = 50;
 const DEFAULTS = {
   b: "300", h: "500", fck: "30", fyk: "420", gC: "1.5", gS: "1.15", E: "200000", k3: "0.85",
-  rebars: [{ As: "1592", x: "-215" }, { As: "1061", x: "0" }, { As: "1592", x: "215" }],
+  rebars: [{ n: "3", phi: "26", x: "-215" }, { n: "2", phi: "26", x: "0" }, { n: "3", phi: "26", x: "215" }],
 };
 
 const MAIN_FIELDS = [
@@ -502,6 +576,30 @@ function nGivenM(M0, { M, N, C, S }) {
   return dedupe(out);
 }
 
+const barArea = (n, phi) => n * Math.PI * phi * phi / 4;   // mm²
+
+// Verilen tarafsız eksende kesitin iç durumu. s: basınç yüzü (+1 üst, −1 alt); c = NaN saf çekmedir.
+// d basınç yüzünden ölçülür. N ve M eğriyle aynı fonksiyondan (nmForC) gelir.
+function sectionState(c, s, p, res) {
+  const { b, h, E, k3, As } = p, { fcd, fyd, k1 } = res;
+  const xi = p.xi.map(x => s * x);
+  if (!Number.isFinite(c)) {
+    const layers = As.map((A, i) => ({ d: h / 2 - xi[i], eps: NaN, sig: -fyd, F: -A * fyd / 1000 }));
+    return { c, s, a: 0, Fc: 0, layers, N: layers.reduce((q, l) => q + l.F, 0),
+      M: layers.reduce((q, l, i) => q + l.F * p.xi[i], 0) / 1000 };
+  }
+  const a = Math.min(k1 * c, h);
+  const layers = As.map((A, i) => {
+    const d = h / 2 - xi[i], eps = steelStrain(d, c, h);
+    const sig = Math.max(-fyd, Math.min(fyd, E * eps));
+    const { t, lo } = plate(A, d, b, h);
+    const frac = Math.max(0, Math.min(1, (a - lo) / t));
+    return { d, eps, sig, F: A * (sig - k3 * fcd * frac) / 1000 };
+  });
+  const [N, M] = nmForC(c / h, p, xi, fcd, fyd, k1);
+  return { c, s, a, Fc: k3 * fcd * a * b / 1000, layers, N, M: s * M };
+}
+
 /* =========================================================
    2. Yardımcılar
    ========================================================= */
@@ -542,7 +640,11 @@ function toast(msg) {
 const state = {
   main: Object.fromEntries(MAIN_FIELDS.map(f => [f.key, DEFAULTS[f.key]])),
   rebars: DEFAULTS.rebars.map(r => ({ ...r })),
-  last: null,   // son geçerli hesap {p, res}
+  last: null,      // son geçerli hesap {p, res, path}
+  arc: null,       // seçili noktanın eğri boyunca konumu (0…1)
+  pinned: false,   // grafiğe tıklanınca seçim sabitlenir
+  jump: null,      // "N" | "M": sorgu değişti, seçimi çözüme götür
+  focusRow: -1,    // düzenlenen donatı satırı
 };
 
 function renderMainInputs() {
@@ -561,8 +663,10 @@ function renderRebars() {
   $("rebarList").innerHTML = state.rebars.map((r, i) => `
     <div class="rebar-row">
       <span class="idx">${i + 1}</span>
-      <div class="input" id="wrap-As-${i}"><input data-i="${i}" data-k="As" inputmode="decimal" aria-label="Katman ${i + 1} As" value="${escapeHtml(r.As)}"></div>
+      <div class="input" id="wrap-n-${i}"><input data-i="${i}" data-k="n" inputmode="numeric" aria-label="Katman ${i + 1} adet" value="${escapeHtml(r.n)}"></div>
+      <div class="input" id="wrap-phi-${i}"><input data-i="${i}" data-k="phi" inputmode="decimal" aria-label="Katman ${i + 1} çap" value="${escapeHtml(r.phi)}"></div>
       <div class="input" id="wrap-x-${i}"><input data-i="${i}" data-k="x" inputmode="decimal" aria-label="Katman ${i + 1} x" value="${escapeHtml(r.x)}"></div>
+      <span class="as" id="as-${i}"></span>
       <button class="icon-btn" data-del="${i}" title="Katmanı sil" ${n <= 1 ? "disabled" : ""}>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
@@ -583,17 +687,17 @@ function gather() {
   }
   if (p.k3 > 1) { errors.push("k3 en fazla 1 olabilir"); bad.push("wrap-k3"); }
 
-  p.As = []; p.xi = [];
+  p.As = []; p.xi = []; p.n = []; p.phi = [];
   state.rebars.forEach((r, i) => {
-    const a = parseNum(r.As), x = parseNum(r.x);
-    if (!Number.isFinite(a)) { errors.push(`Katman ${i + 1}: As sayı değil`); bad.push(`wrap-As-${i}`); }
-    else if (a < 0) { errors.push(`Katman ${i + 1}: As negatif olamaz`); bad.push(`wrap-As-${i}`); }
+    const n = parseNum(r.n), phi = parseNum(r.phi), x = parseNum(r.x);
+    if (!Number.isInteger(n) || n < 0) { errors.push(`Katman ${i + 1}: adet tam sayı olmalı`); bad.push(`wrap-n-${i}`); }
+    if (!(phi > 0)) { errors.push(`Katman ${i + 1}: çap sıfırdan büyük bir sayı olmalı`); bad.push(`wrap-phi-${i}`); }
     if (!Number.isFinite(x)) { errors.push(`Katman ${i + 1}: x sayı değil`); bad.push(`wrap-x-${i}`); }
     else if (p.h > 0 && Math.abs(x) > p.h / 2) {
       errors.push(`Katman ${i + 1}: x = ${x} mm kesit dışında (|x| ≤ h/2 = ${p.h / 2})`);
       bad.push(`wrap-x-${i}`);
     }
-    p.As.push(a); p.xi.push(x);
+    p.n.push(n); p.phi.push(phi); p.As.push(barArea(n, phi)); p.xi.push(x);
   });
   if (!errors.length && p.As.reduce((s, a) => s + a, 0) <= 0) errors.push("Toplam donatı alanı sıfır");
 
@@ -614,14 +718,19 @@ function gather() {
 /* ---------- Ana güncelleme ---------- */
 function update() {
   const p = gather();
-  const sumAs = state.rebars.reduce((s, r) => s + (parseNum(r.As) || 0), 0);
+  let sumAs = 0;
+  state.rebars.forEach((r, i) => {
+    const A = barArea(parseNum(r.n), parseNum(r.phi));
+    sumAs += A || 0;
+    $(`as-${i}`).textContent = fmt(A, 0);
+  });
   $("sumAs").textContent = fmt(sumAs, 0);
   const bh = parseNum(state.main.b) * parseNum(state.main.h);
   $("rho").textContent = bh > 0 ? `%${fmt(100 * sumAs / bh, 2)}` : "—";
   if (!p) return;
 
   const res = buildCurve(p);
-  state.last = { p, res };
+  state.last = { p, res, path: makePath(res) };
 
   const qN = parseNum($("qN").value), qM = parseNum($("qM").value);
   const solN = Number.isFinite(qN) ? mGivenN(qN, res) : null;
@@ -630,7 +739,12 @@ function update() {
   renderMetrics(p, res);
   renderQueries(solN, solM, $("qN").value, $("qM").value);
   renderChart(p, res, qN, qM, solN, solM);
-  renderSection(p, res, solN);
+
+  const target = { N: solN, M: solM }[state.jump]?.[0];
+  if (target) state.arc = arcOf(target.M, target.N);
+  state.jump = null;
+  if (state.arc === null) state.arc = arcOf(Math.max(...res.M), res.N[res.M.indexOf(Math.max(...res.M))]);
+  renderState();
 }
 
 function renderMetrics(p, res) {
@@ -665,8 +779,8 @@ function chips(sols, raw, render) {
   return sols.map(render).join("");
 }
 function renderQueries(solN, solM, rawN, rawM) {
-  $("qNres").innerHTML = chips(solN, rawN, s => `<span class="chip">M = <b>${fmt(s.M, 2)}</b> kN·m · c = ${fmtC(s.c, s.s)}</span>`);
-  $("qMres").innerHTML = chips(solM, rawM, s => `<span class="chip">N = <b>${fmt(s.N, 1)}</b> kN · c = ${fmtC(s.c, s.s)}</span>`);
+  $("qNres").innerHTML = chips(solN, rawN, s => `<button class="chip" data-m="${s.M}" data-n="${s.N}" title="Kesit durumunu göster">M = <b>${fmt(s.M, 2)}</b> kN·m · c = ${fmtC(s.c, s.s)}</button>`);
+  $("qMres").innerHTML = chips(solM, rawM, s => `<button class="chip" data-m="${s.M}" data-n="${s.N}" title="Kesit durumunu göster">N = <b>${fmt(s.N, 1)}</b> kN · c = ${fmtC(s.c, s.s)}</button>`);
 }
 
 /* ---------- Grafik ---------- */
@@ -676,18 +790,18 @@ function renderChart(p, res, qN, qM, solN, solM) {
     el.innerHTML = `<div class="chart-fallback">Grafik kütüphanesi yüklenemedi (internet bağlantısını kontrol edin).</div>`;
     return;
   }
-  const { N, M, C, S } = res;
+  const { N, M } = res;
   const finiteN = N.filter(Number.isFinite);
   const Mabs = Math.max(...M.map(Math.abs));
   const span = [-1.1 * Mabs, 1.1 * Mabs];
   const show = id => $(id).checked;
 
   const traces = [{
-    x: M, y: N, text: C.map((c, i) => Number.isFinite(c) ? `${c.toFixed(0)} mm (${S[i] > 0 ? "üst" : "alt"} yüzden)` : "— (saf çekme)"),
+    x: M, y: N,
     name: "N–M etkileşim eğrisi", mode: "lines", fill: "toself",
     line: { color: cssVar("--c-curve"), width: 3 },   // spline değil: sorgular doğrusal enterpolasyon kullanır
     fillcolor: cssVar("--accent-soft"),
-    hovertemplate: "M = %{x:.2f} kN·m<br>N = %{y:.1f} kN<br>c = %{text}<extra></extra>",
+    hoverinfo: "skip",   // kendi imlecimiz var (renderCursor)
   }];
   if (show("showTS")) traces.push({
     x: span, y: [res.NmaxTS, res.NmaxTS], mode: "lines", name: `TS500: ${fmt(res.NmaxTS, 0)} kN`,
@@ -746,49 +860,261 @@ function renderChart(p, res, qN, qM, solN, solM) {
     modeBarButtonsToRemove: ["lasso2d", "select2d", "autoScale2d"],
     toImageButtonOptions: { filename: "NM-diyagrami", scale: 2 },
   });
+  if (!el.dataset.bound) { el.dataset.bound = "1"; el.on("plotly_afterplot", renderCursor); }   // yakınlaştırma, boyut değişimi
 }
 
-/* ---------- Kesit çizimi ---------- */
-function renderSection(p, res, solN) {
-  const maxW = 180, top = 34, maxH = 210;
-  const s = Math.min(maxW / p.b, maxH / p.h);
-  const w = p.b * s, hh = p.h * s, x0 = 46 + (maxW - w) / 2, y0 = top + (maxH - hh) / 2;
-  const accent = cssVar("--accent"), text = cssVar("--text"), border = cssVar("--muted");
-
-  let out = "";
-  // Basınç bloğu + tarafsız eksen (N sorgusu varsa; önce M⁺ tarafındaki çözüm)
-  const sol = solN?.find(q => Number.isFinite(q.c) && q.s > 0) ?? solN?.find(q => Number.isFinite(q.c));
-  let yNA = null;
-  if (sol) {
-    const a = Math.min(res.k1 * sol.c, p.h);
-    const yBlock = sol.s > 0 ? y0 : y0 + hh - a * s;
-    out += `<rect x="${x0}" y="${yBlock}" width="${w}" height="${a * s}" fill="${accent}" opacity=".18"/>`;
-    if (sol.c <= p.h) {
-      yNA = sol.s > 0 ? y0 + sol.c * s : y0 + hh - sol.c * s;
-      out += `<line x1="${x0 - 8}" x2="${x0 + w + 8}" y1="${yNA}" y2="${yNA}" stroke="${cssVar("--c-q1")}" stroke-width="1.5" stroke-dasharray="5 4"/>
-              <text x="${x0 + w + 12}" y="${yNA + 4}" style="fill:${cssVar("--c-q1")}">c = ${fmt(sol.c, 0)}</text>`;
-    }
-    $("sectionHint").textContent = `N = ${fmt(sol.N, 0)} kN, M = ${fmt(sol.M, 0)} kN·m için basınç bloğu`;
-  } else {
-    $("sectionHint").textContent = "M⁺: üst yüz basınçta";
+/* ---------- Eğri üzerinde konum ---------- */
+// Yay uzunluğu, eksen birimleri farklı olduğu için boyutsuzlaştırılmış M–N düzleminde ölçülür.
+function makePath({ N, M }) {
+  const sm = Math.max(...M) - Math.min(...M) || 1, sn = Math.max(...N) - Math.min(...N) || 1;
+  const X = M.map(m => m / sm), Y = N.map(n => n / sn), L = [0];
+  for (let i = 1; i < X.length; i++) L.push(L[i - 1] + Math.hypot(X[i] - X[i - 1], Y[i] - Y[i - 1]));
+  return { X, Y, L, sm, sn };
+}
+// (px, py) noktasına en yakın eğri noktası: i. doğru parçası üzerinde t oranı
+function nearest(px, py, X, Y) {
+  let best = Infinity, bi = 0, bt = 0;
+  for (let i = 0; i < X.length - 1; i++) {
+    const dx = X[i + 1] - X[i], dy = Y[i + 1] - Y[i], q = dx * dx + dy * dy;
+    const t = q > 0 ? Math.max(0, Math.min(1, ((px - X[i]) * dx + (py - Y[i]) * dy) / q)) : 0;
+    const e = (px - X[i] - t * dx) ** 2 + (py - Y[i] - t * dy) ** 2;
+    if (e < best) { best = e; bi = i; bt = t; }
   }
-  // Beton
-  out += `<rect x="${x0}" y="${y0}" width="${w}" height="${hh}" rx="3" fill="none" stroke="${border}" stroke-width="1.5"/>`;
-  // Donatı katmanları
-  const maxAs = Math.max(...p.As, 1);
-  p.As.forEach((a, i) => {
-    if (a <= 0) return;
-    const y = y0 + (p.h / 2 - p.xi[i]) * s;
-    const sw = 3 + 7 * Math.sqrt(a / maxAs);
-    out += `<line x1="${x0 + 10}" x2="${x0 + w - 10}" y1="${y}" y2="${y}" stroke="${text}" stroke-width="${sw}" stroke-linecap="round"/>`;
-    if (yNA === null || Math.abs(y - yNA) > 10) out += `<text x="${x0 + w + 12}" y="${y + 4}">${fmt(a, 0)} mm²</text>`;
-  });
-  // Ölçüler
-  out += `<text x="${x0 + w / 2}" y="${y0 - 10}" text-anchor="middle">üst yüz (+h/2) · M⁺ basıncı</text>
-          <text x="${x0 + w / 2}" y="${y0 + hh + 16}" text-anchor="middle">alt yüz (−h/2) · M⁻ basıncı</text>
-          <text x="${x0 + w / 2}" y="${y0 + hh + 32}" text-anchor="middle">b = ${fmt(p.b, 0)} mm</text>
-          <text transform="translate(${x0 - 14} ${y0 + hh / 2}) rotate(-90)" text-anchor="middle">h = ${fmt(p.h, 0)} mm</text>`;
-  $("section").innerHTML = out;
+  return { i: bi, t: bt };
+}
+function toArc({ i, t }) {
+  const { L } = state.last.path;
+  return (L[i] + t * (L[i + 1] - L[i])) / L[L.length - 1];
+}
+function arcOf(M, N) {
+  const { X, Y, sm, sn } = state.last.path;
+  return toArc(nearest(M / sm, N / sn, X, Y));
+}
+function stateAtArc(arc) {
+  const { p, res, path: { L } } = state.last;
+  // Saf basınç köşesine birçok c karşılık gelebilir (tüm donatı akmışken N, M değişmez); düzgün ε = 0,002 gösterilir
+  if (arc < 1e-9 || arc > 1 - 1e-9) return sectionState(res.C[0], arc < 0.5 ? 1 : -1, p, res);
+  const target = arc * L[L.length - 1];
+  let lo = 0, hi = L.length - 1;
+  while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (L[mid] <= target) lo = mid; else hi = mid; }
+  const t = L[hi] > L[lo] ? (target - L[lo]) / (L[hi] - L[lo]) : 0;
+  let c = interpC(res.C[lo], res.C[hi], t), s = res.S[lo];
+  if (!Number.isFinite(c)) { const k = t < 0.5 ? lo : hi; c = res.C[k]; s = res.S[k]; }   // saf çekmeye komşu parça: yakın uca git
+  return sectionState(c, s, p, res);
+}
+
+/* ---------- Donatı yerleşimi ---------- */
+// Aynı x'teki satırlar tek sırada birleşir; kalın çubuklar köşelere gelir. y: genişlik yönünde, merkezden.
+function barLayout(rows, b, h) {
+  rows = rows.filter(r => r.n > 0 && r.phi > 0 && Number.isFinite(r.x) && Math.abs(r.x) <= h / 2);
+  const phiMax = Math.max(0, ...rows.map(r => r.phi));
+  let edge = Math.min(...rows.map(r => h / 2 - Math.abs(r.x)));      // yan pas payı, üst/alt pas payına eşit alınır
+  if (!(edge <= b / 4)) edge = Math.min(40, b / 4);
+  edge = Math.max(edge, phiMax / 2);
+  const groups = new Map();
+  for (const r of rows) {
+    if (!groups.has(r.x)) groups.set(r.x, []);
+    for (let k = 0; k < Math.min(r.n, 200); k++) groups.get(r.x).push({ phi: r.phi, i: r.i });
+  }
+  const bars = [], tight = [];
+  for (const [x, list] of groups) {
+    list.sort((u, v) => v.phi - u.phi);
+    const m = list.length, row = new Array(m);
+    list.forEach((bar, k) => { row[k % 2 ? m - 1 - (k >> 1) : k >> 1] = bar; });
+    const gap = m > 1 ? (b - 2 * edge) / (m - 1) : 0;
+    row.forEach((bar, k) => bars.push({ ...bar, x, y: m > 1 ? -b / 2 + edge + k * gap : 0 }));
+    if (row.some((bar, k) => k && gap < (bar.phi + row[k - 1].phi) / 2)) tight.push(x);
+  }
+  return { bars, tight };
+}
+const signed = v => `${v > 0 ? "+" : v < 0 ? "-" : ""}${fmt(Math.abs(v), Number.isInteger(v) ? 0 : 1)}`;
+
+// Yazarken anında çizilir; eksik ya da hatalı satırlar atlanır.
+function renderRebarDrawing() {
+  const b = parseNum(state.main.b), h = parseNum(state.main.h), svg = $("rebarSvg"), note = $("rebarNote");
+  if (!(b > 0 && h > 0)) { svg.innerHTML = `<text x="160" y="130" text-anchor="middle">Önce b ve h girin</text>`; note.textContent = ""; return; }
+  const rows = state.rebars.map((r, i) => ({ n: parseNum(r.n), phi: parseNum(r.phi), x: parseNum(r.x), i }));
+  const k = Math.min(170 / b, 210 / h), w = b * k, hh = h * k, x0 = 125 - w / 2, y0 = 22 + (210 - hh) / 2;
+  const { bars, tight } = barLayout(rows, b, h);
+  const muted = cssVar("--muted"), ink = cssVar("--text"), accent = cssVar("--accent");
+  let out = `<rect x="${x0}" y="${y0}" width="${w}" height="${hh}" rx="2" fill="${cssVar("--panel-2")}" stroke="${muted}" stroke-width="1.5"/>
+    <line x1="${x0}" x2="${x0 + w}" y1="${y0 + hh / 2}" y2="${y0 + hh / 2}" stroke="${muted}" stroke-dasharray="2 4" opacity=".6"/>`;
+  for (const q of bars) out += `<circle cx="${x0 + (q.y + b / 2) * k}" cy="${y0 + (h / 2 - q.x) * k}" r="${Math.max(1.5, q.phi * k / 2)}" fill="${q.i === state.focusRow ? accent : ink}"/>`;
+  // Etiketler: aynı seviyedeki satırlar birleşir, üst üste binenler atlanır
+  const labels = new Map();
+  rows.forEach(r => { if (bars.some(q => q.i === r.i)) labels.set(r.x, [...(labels.get(r.x) ?? []), `${r.n}φ${fmt(r.phi, Number.isInteger(r.phi) ? 0 : 1)}`]); });
+  let prev = -Infinity;
+  for (const [x, parts] of [...labels].sort((u, v) => v[0] - u[0])) {
+    const y = y0 + (h / 2 - x) * k + 4;
+    if (y - prev < 12) continue;
+    prev = y;
+    out += `<text x="${x0 + w + 10}" y="${y}"><tspan style="fill:${ink};font-weight:600">${parts.join(" + ")}</tspan></text>`;
+  }
+  out += `<text x="${x0 + w / 2}" y="${y0 - 8}" text-anchor="middle">üst yüz (x = +${fmt(h / 2, 0)})</text>
+    <text x="${x0 + w / 2}" y="${y0 + hh + 16}" text-anchor="middle">b = ${fmt(b, 0)} mm</text>
+    <text transform="translate(${x0 - 9} ${y0 + hh / 2}) rotate(-90)" text-anchor="middle">h = ${fmt(h, 0)} mm</text>`;
+  svg.innerHTML = out;
+  note.textContent = tight.length
+    ? `x = ${tight.map(signed).join(", ")} mm seviyesinde çubuklar genişliğe sığmıyor.`
+    : "Yan pas payı, üst/alt pas payına eşit çizilir; hesabı etkilemez.";
+}
+
+/* ---------- Kesit durumu: kesit + birim şekil değiştirme + gerilme bloğu ---------- */
+let current = null;   // ekrandaki kesit durumu
+function renderState() {
+  if (!state.last) return;
+  const { p, res } = state.last;
+  const st = current = stateAtArc(state.arc);
+  $("stateSlider").value = Math.round(state.arc * 1000);
+  $("stateHint").textContent = state.pinned ? "Sabitlendi · bırakmak için grafiğe tıklayın" : "Grafikte gezin · sabitlemek için tıklayın";
+  $("stateSvg").innerHTML = drawState(st, p, res);
+  renderReadout(st, p, res);
+  renderLayerTable(st, p, res);
+  renderCursor();
+}
+
+const cText = (c, h) => !Number.isFinite(c) ? "—" : c > 20 * h ? "∞ (≈ saf basınç)" : `${fmt(c, 1)} mm`;
+
+function failureText(st, p, res) {
+  if (!Number.isFinite(st.c)) return "Saf çekme: beton çatlak, bütün donatı akmış";
+  const far = st.layers.reduce((q, l, i) => p.As[i] > 0 && (!q || l.d > q.d) ? l : q, null);
+  if (st.c > p.h) return "Kesitin tamamı basınçta";
+  const ey = res.fyd / p.E;
+  if (Math.abs(far.eps + ey) < 0.01 * ey) return "Dengeli kırılma: beton ezilirken çekme donatısı akar";
+  return far.eps < -ey ? "Çekme kırılması: çekme donatısı akmış" : "Basınç kırılması: çekme donatısı akmadan beton ezilir";
+}
+
+function renderReadout(st, p, res) {
+  const e = Math.abs(st.N) > 1 ? fmt(1000 * Math.abs(st.M / st.N), 0) + " mm" : "∞";
+  const items = [["N", `${fmt(st.N, 1)} kN`], ["M", `${fmt(st.M, 1)} kN·m`], ["Tarafsız eksen c", cText(st.c, p.h)],
+    ["Blok derinliği a", `${fmt(st.a, 1)} mm`], ["Dışmerkezlik |M/N|", e]];
+  $("stateRead").innerHTML = items.map(([k, v]) => `<div><span>${k}</span>${v}</div>`).join("")
+    + `<div class="wide"><span>Kırılma türü</span>${failureText(st, p, res)}</div>`;
+}
+
+function renderLayerTable(st, p, res) {
+  const ey = res.fyd / p.E, order = p.xi.map((x, i) => i).sort((i, j) => p.xi[j] - p.xi[i]);
+  const dot = F => `<span class="dot" style="background:var(${F >= 0 ? "--c-tb" : "--c-ts"})"></span>`;
+  $("layerTable").innerHTML = `<thead><tr><th>Katman</th><th>x (mm)</th><th>ε (‰)</th><th>σ (MPa)</th><th>F (kN)</th><th>Durum</th></tr></thead><tbody>`
+    + order.map(i => {
+      const l = st.layers[i], yielded = !Number.isFinite(l.eps) || Math.abs(l.eps) >= ey;
+      return `<tr><td>${dot(l.F)}${p.n[i]}φ${fmt(p.phi[i], Number.isInteger(p.phi[i]) ? 0 : 1)}</td><td>${signed(p.xi[i])}</td>
+        <td>${Number.isFinite(l.eps) ? fmt(1000 * l.eps, 2) : "—"}</td><td>${fmt(l.sig, 1)}</td><td>${fmt(l.F, 1)}</td><td>${yielded ? "aktı" : "elastik"}</td></tr>`;
+    }).join("")
+    + `<tr><td>${dot(1)}Beton bloğu</td><td>${st.a > 0 ? signed(Math.round(st.s * (p.h - st.a) / 2)) : "—"}</td><td></td><td>${st.a > 0 ? fmt(p.k3 * res.fcd, 1) : "—"}</td><td>${fmt(st.Fc, 1)}</td><td></td></tr>
+       <tr><td>Toplam N</td><td></td><td></td><td></td><td>${fmt(st.N, 1)}</td><td></td></tr></tbody>`;
+}
+
+function drawState(st, p, res) {
+  const { b, h } = p, pure = !Number.isFinite(st.c);
+  const comp = cssVar("--c-tb"), tens = cssVar("--c-ts"), muted = cssVar("--muted"), ink = cssVar("--text"), panel = cssVar("--panel");
+  const k = Math.min(130 / b, 230 / h), w = b * k, hh = h * k, sx = 98 - w / 2, y0 = 46 + (230 - hh) / 2, y1 = y0 + hh;
+  const Y = d => st.s > 0 ? y0 + d * k : y1 - d * k;                 // d: basınç yüzünden derinlik
+  const yFace = st.s > 0 ? y0 - 6 : y1 + 14, yFar = st.s > 0 ? y1 + 14 : y0 - 6;
+  const band = (x, d1, d2, width, fill, op) => `<rect x="${x}" y="${Math.min(Y(d1), Y(d2))}" width="${width}" height="${Math.abs(Y(d2) - Y(d1))}" fill="${fill}" opacity="${op}"/>`;
+  let o = `<text class="strong" x="98" y="16" text-anchor="middle">Kesit</text>
+    <text class="strong" x="268" y="16" text-anchor="middle">Birim şekil değiştirme</text>
+    <text class="strong" x="460" y="16" text-anchor="middle">Gerilme bloğu, kuvvetler</text>`;
+
+  // --- Kesit
+  if (st.a > 0) o += band(sx, 0, st.a, w, comp, .2);
+  o += `<rect x="${sx}" y="${y0}" width="${w}" height="${hh}" fill="none" stroke="${muted}" stroke-width="1.5"/>`;
+  const rows = p.n.map((n, i) => ({ n, phi: p.phi[i], x: p.xi[i], i }));
+  for (const q of barLayout(rows, b, h).bars)
+    o += `<circle cx="${sx + (q.y + b / 2) * k}" cy="${y0 + (h / 2 - q.x) * k}" r="${Math.max(2, q.phi * k / 2)}" fill="${st.layers[q.i].F >= 0 ? comp : tens}"/>`;
+  o += `<text x="98" y="${yFace}" text-anchor="middle">basınç yüzü (${st.s > 0 ? "üst" : "alt"})</text>`;
+  if (pure) o = o.replace(/<text[^>]*>basınç yüzü[^<]*<\/text>/, "");
+
+  // --- Tarafsız eksen, üç çizimi birden keser
+  if (!pure && st.c <= h) {
+    const yn = Y(st.c), xd = sx - 9;
+    o += `<line x1="${sx - 14}" x2="545" y1="${yn}" y2="${yn}" stroke="${ink}" stroke-width="1" stroke-dasharray="5 4" opacity=".55"/>
+      <line x1="${xd}" x2="${xd}" y1="${Y(0)}" y2="${yn}" stroke="${muted}"/>
+      <text class="strong" transform="translate(${xd - 5} ${Math.max(y0 + 28, Math.min(y1 - 28, (Y(0) + yn) / 2))}) rotate(-90)" text-anchor="middle">c = ${fmt(st.c, 0)} mm</text>`;
+  }
+
+  // --- Birim şekil değiştirme
+  const ex = 268, half = 72;
+  if (pure) {
+    o += `<rect x="${ex - 46}" y="${y0}" width="46" height="${hh}" fill="${tens}" opacity=".16"/>
+      <line x1="${ex - 46}" x2="${ex - 46}" y1="${y0}" y2="${y1}" stroke="${tens}" stroke-width="2" stroke-dasharray="4 4"/>
+      <text class="strong" x="${ex - 23}" y="${y1 + 14}" text-anchor="middle">|ε| ≥ εyd</text>`;
+  } else {
+    const e0 = steelStrain(0, st.c, h), e1 = steelStrain(h, st.c, h);
+    const sc = half / Math.min(0.02, Math.max(0.003, Math.abs(e0), Math.abs(e1)));   // ‰20'den büyük uzama çizimde kesilir, değeri yazılır
+    const X = e => ex + e * sc, poly = (pts, col) => `<polygon points="${pts.map(([e, d]) => `${X(e)},${Y(d)}`).join(" ")}" fill="${col}" opacity=".18"/>`;
+    o += `<clipPath id="clipEps"><rect x="${ex - half - 3}" y="${y0 - 4}" width="${2 * half + 6}" height="${hh + 8}"/></clipPath><g clip-path="url(#clipEps)">`;
+    if (st.c < h) o += poly([[0, 0], [e0, 0], [0, st.c]], comp) + poly([[0, st.c], [e1, h], [0, h]], tens);
+    else o += poly([[0, 0], [e0, 0], [e1, h], [0, h]], comp);
+    const ey = res.fyd / p.E;
+    for (const v of [-ey, ey]) if (Math.abs(v * sc) <= half) o += `<line x1="${X(v)}" x2="${X(v)}" y1="${y0}" y2="${y1}" stroke="${muted}" stroke-dasharray="1.5 3.5"/>`;
+    o += `<line x1="${X(e0)}" y1="${Y(0)}" x2="${X(e1)}" y2="${Y(h)}" stroke="${ink}" stroke-width="2"/>`;
+    st.layers.forEach((l, i) => { if (p.As[i] > 0) o += `<circle cx="${X(l.eps)}" cy="${Y(l.d)}" r="4" fill="${l.eps >= 0 ? comp : tens}" stroke="${panel}" stroke-width="1.5"/>`; });
+    if (st.c > h) o += `<circle cx="${X(EPS_C0)}" cy="${Y(h / 3)}" r="5" fill="none" stroke="${ink}" stroke-width="1.5"/>`;
+    o += `</g>`;
+    const near = v => Math.max(ex - half + 14, Math.min(ex + half - 14, X(v)));
+    o += `<text class="strong" x="${near(e0)}" y="${yFace}" text-anchor="middle">${fmt(1000 * e0, 2)}‰</text>
+      <text class="strong" x="${near(e1)}" y="${yFar}" text-anchor="middle">${fmt(1000 * e1, 2)}‰</text>`;
+    let prev = -Infinity;   // katman değerleri, dolgunun karşı tarafında
+    st.layers.map((l, i) => ({ ...l, A: p.As[i], y: Y(l.d) })).filter(l => l.A > 0).sort((u, v) => u.y - v.y).forEach(l => {
+      if (l.y - prev < 12) return;
+      prev = l.y;
+      o += `<text x="${ex + (l.eps >= 0 ? -6 : 6)}" y="${l.y + 4}" text-anchor="${l.eps >= 0 ? "end" : "start"}">${fmt(1000 * l.eps, 2)}</text>`;
+    });
+    if (st.c > h) o += `<text x="${ex - 6}" y="${Y(h / 3) + 4}" text-anchor="end">pivot 2‰</text>`;
+    o += `<text x="${ex}" y="${y1 + 36}" text-anchor="middle">noktalı çizgi: εyd = ±${fmt(1000 * ey, 2)}‰</text>`;
+  }
+  o += `<line x1="${ex}" x2="${ex}" y1="${y0}" y2="${y1}" stroke="${muted}" stroke-width="1.5"/>`;
+
+  // --- Gerilme bloğu ve kuvvetler (basınç kesite doğru, çekme kesitten dışarı)
+  const fx = 400, len = 78, block = 44;
+  if (st.a > 0) {
+    o += band(fx, 0, st.a, block, comp, .2);
+    o += `<text x="${fx}" y="${yFace}">k₃·fcd = ${fmt(p.k3 * res.fcd, 1)} MPa</text>
+      <text x="${fx}" y="${yFar}">a = ${fmt(st.a, 0)} mm</text>`;
+  }
+  o += `<line x1="${fx}" x2="${fx}" y1="${y0}" y2="${y1}" stroke="${muted}" stroke-width="1.5"/>`;
+  const levels = new Map();                                            // aynı seviyedeki satırların kuvveti toplanır
+  st.layers.forEach(l => levels.set(l.d, (levels.get(l.d) ?? 0) + l.F));
+  const forces = [...levels].map(([d, F]) => ({ F, y: Y(d) }));
+  if (st.Fc > 0) forces.push({ F: st.Fc, y: Y(st.a / 2), beton: true });
+  const Fmax = Math.max(...forces.map(f => Math.abs(f.F)), 1);
+  const drawn = forces.filter(f => Math.abs(f.F) >= 0.05).map(f => ({ ...f, L: Math.max(9, len * Math.abs(f.F) / Fmax) }));
+  for (const f of [...drawn].sort((u, v) => v.L - u.L)) {             // kısa oklar üstte kalsın
+    const col = f.F > 0 ? comp : tens, tip = f.F > 0 ? fx + 1 : fx + f.L, back = f.F > 0 ? 7 : -7;
+    o += `<line x1="${fx}" x2="${fx + f.L}" y1="${f.y}" y2="${f.y}" stroke="${col}" stroke-width="${f.beton ? 3 : 2}"/>
+      <polygon points="${tip},${f.y} ${tip + back},${f.y - 4.5} ${tip + back},${f.y + 4.5}" fill="${col}"/>`;
+  }
+  let last = -Infinity;
+  for (const f of drawn.sort((u, v) => u.y - v.y)) {
+    let ty = f.y + 4;
+    if (ty - last < 13) { if (drawn.length > 7) continue; ty = last + 13; }
+    last = ty;
+    const L = Math.max(...drawn.filter(g => Math.abs(g.y - ty + 4) < 13).map(g => g.L), f.L);   // komşu okun üstüne yazma
+    o += `<text class="${f.beton ? "strong" : ""}" x="${fx + L + 6}" y="${ty}">${f.beton ? "Fc " : ""}${fmt(f.F, 0)} kN</text>`;
+  }
+  return o;
+}
+
+/* ---------- Grafikteki imleç ---------- */
+function plotAxes() {
+  const fl = $("chart")._fullLayout;
+  return fl?.xaxis?._length ? { xa: fl.xaxis, ya: fl.yaxis } : null;
+}
+function renderCursor() {
+  const ax = plotAxes(), dot = $("cursor"), tip = $("cursorTip");
+  if (!ax || !current) { dot.hidden = tip.hidden = true; return; }
+  const { xa, ya } = ax, x = xa.d2p(current.M), y = ya.d2p(current.N);
+  const inside = x >= 0 && x <= xa._length && y >= 0 && y <= ya._length;
+  dot.hidden = tip.hidden = !inside;
+  if (!inside) return;
+  const px = xa._offset + x, py = ya._offset + y;
+  dot.style.transform = `translate(${px}px, ${py}px)`;
+  dot.classList.toggle("pinned", state.pinned);
+  tip.innerHTML = `M = <b>${fmt(current.M, 1)}</b> kN·m<br>N = <b>${fmt(current.N, 1)}</b> kN<br>c = ${cText(current.c, state.last.p.h)}`;
+  // İpucu eğrinin içine doğru açılır, eğriyi örtmez
+  const inward = current.M > 0 ? -tip.offsetWidth - 14 : 14;
+  tip.style.transform = `translate(${px + inward}px, ${Math.max(ya._offset, Math.min(ya._offset + ya._length - tip.offsetHeight, py - tip.offsetHeight / 2))}px)`;
 }
 
 /* =========================================================
@@ -799,34 +1125,69 @@ const schedule = () => { clearTimeout(pending); pending = setTimeout(update, 120
 
 $("mainInputs").addEventListener("input", e => {
   const k = e.target.dataset.key;
-  if (k) { state.main[k] = e.target.value; schedule(); }
+  if (k) { state.main[k] = e.target.value; renderRebarDrawing(); schedule(); }
 });
 $("rebarList").addEventListener("input", e => {
   const { i, k } = e.target.dataset;
-  if (i !== undefined) { state.rebars[+i][k] = e.target.value; schedule(); }
+  if (i !== undefined) { state.rebars[+i][k] = e.target.value; renderRebarDrawing(); schedule(); }
 });
+$("rebarList").addEventListener("focusin", e => {
+  if (e.target.dataset.i !== undefined) { state.focusRow = +e.target.dataset.i; renderRebarDrawing(); }
+});
+$("rebarList").addEventListener("focusout", () => { state.focusRow = -1; renderRebarDrawing(); });
 $("rebarList").addEventListener("click", e => {
   const btn = e.target.closest("[data-del]");
   if (!btn || state.rebars.length <= 1) return;
   state.rebars.splice(+btn.dataset.del, 1);
-  renderRebars(); update();
+  renderRebars(); renderRebarDrawing(); update();
 });
 $("btnAddRow").addEventListener("click", () => {
   if (state.rebars.length >= MAX_ROWS) return;
-  state.rebars.push({ As: "1000", x: "0" });
-  renderRebars(); update();
+  const prev = state.rebars[state.rebars.length - 1];
+  state.rebars.push({ n: "2", phi: prev.phi, x: "0" });
+  renderRebars(); renderRebarDrawing(); update();
   const inputs = $("rebarList").querySelectorAll("input");
-  inputs[inputs.length - 2]?.focus();
+  inputs[inputs.length - 3]?.focus();
 });
-["qN", "qM"].forEach(id => $(id).addEventListener("input", schedule));
+["qN", "qM"].forEach(id => $(id).addEventListener("input", () => { state.jump = id[1]; schedule(); }));
+["qNres", "qMres"].forEach(id => $(id).addEventListener("click", e => {
+  const d = e.target.closest("[data-m]")?.dataset;
+  if (d) { state.arc = arcOf(+d.m, +d.n); renderState(); }
+}));
+
+// Grafikte gezinme: imlece ekranda en yakın eğri noktası seçilir
+let moveFrame = 0;
+function pickAt(e) {
+  const ax = plotAxes();
+  if (!ax || !state.last) return false;
+  const { xa, ya } = ax, r = $("chart").getBoundingClientRect();
+  const x = e.clientX - r.left - xa._offset, y = e.clientY - r.top - ya._offset;
+  if (x < 0 || x > xa._length || y < 0 || y > ya._length) return false;
+  const { N, M } = state.last.res;
+  state.arc = toArc(nearest(x, y, M.map(m => xa.d2p(m)), N.map(n => ya.d2p(n))));
+  return true;
+}
+$("chartWrap").addEventListener("mousemove", e => {
+  if (state.pinned || e.buttons) return;
+  cancelAnimationFrame(moveFrame);
+  moveFrame = requestAnimationFrame(() => { if (pickAt(e)) renderState(); });
+});
+let lastClick = 0;
+$("chartWrap").addEventListener("click", e => {
+  if (e.target.closest(".modebar, .legend") || e.timeStamp - lastClick < 60) return;   // Plotly tıklamayı iki kez iletebilir
+  lastClick = e.timeStamp;
+  if (pickAt(e)) { state.pinned = !state.pinned; renderState(); }
+});
+$("stateSlider").addEventListener("input", e => { state.arc = +e.target.value / 1000; renderState(); });
 ["showTS", "showTB", "showEm"].forEach(id => $(id).addEventListener("change", update));
 
 $("btnReset").addEventListener("click", () => {
   state.main = Object.fromEntries(MAIN_FIELDS.map(f => [f.key, DEFAULTS[f.key]]));
   state.rebars = DEFAULTS.rebars.map(r => ({ ...r }));
   $("qN").value = ""; $("qM").value = "";
+  state.arc = null; state.pinned = false;
   ["showTS", "showTB", "showEm"].forEach(id => $(id).checked = true);
-  renderMainInputs(); renderRebars(); update();
+  renderMainInputs(); renderRebars(); renderRebarDrawing(); update();
   toast("Varsayılan değerler yüklendi");
 });
 
@@ -848,7 +1209,7 @@ $("btnPng").addEventListener("click", () => {
   Plotly.downloadImage($("chart"), { format: "png", filename: "NM-diyagrami", scale: 2 });
 });
 
-/* ---------- Excel / CSV içe aktarma (A = As, B = x, başlıksız) ---------- */
+/* ---------- Excel / CSV içe aktarma (A = adet, B = çap, C = x) ---------- */
 let xlsxLoading;
 function loadXlsx() {
   if (window.XLSX) return Promise.resolve();
@@ -873,14 +1234,14 @@ $("fileInput").addEventListener("change", async e => {
     const out = [];
     let skipped = 0;
     for (const r of rows) {
-      const a = parseAny(r[0]), x = parseAny(r[1]);
-      if (a === null || x === null) { skipped++; continue; }
-      out.push({ As: String(a), x: String(x) });
+      const n = parseAny(r[0]), phi = parseAny(r[1]), x = parseAny(r[2]);
+      if (n === null || phi === null || x === null) { skipped++; continue; }
+      out.push({ n: String(n), phi: String(phi), x: String(x) });
       if (out.length >= MAX_ROWS) break;
     }
-    if (!out.length) throw new Error("Geçerli As–x satırı bulunamadı (A sütunu = As, B sütunu = x)");
+    if (!out.length) throw new Error("Geçerli satır bulunamadı (A sütunu = adet, B sütunu = çap, C sütunu = x)");
     state.rebars = out;
-    renderRebars(); update();
+    renderRebars(); renderRebarDrawing(); update();
     toast(`${out.length} katman yüklendi${skipped ? ` · ${skipped} satır atlandı` : ""}`);
   } catch (err) {
     toast(`Okunamadı: ${err.message}`);
@@ -888,11 +1249,12 @@ $("fileInput").addEventListener("change", async e => {
 });
 
 // Sistem teması değişince grafiği yeniden boya
-window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", update);
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { renderRebarDrawing(); update(); });
 
 /* ---------- Başlat ---------- */
 renderMainInputs();
 renderRebars();
+renderRebarDrawing();
 update();
 </script>
 </body>

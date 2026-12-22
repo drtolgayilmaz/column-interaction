@@ -1,6 +1,8 @@
-# N–M Etkileşim Diyagramı
+# N–M Etkileşim Diyagramı (v2.0)
 
 Dikdörtgen betonarme kolon için N–M etkileşim diyagramı (TS500 / TBDY 2018).
+
+**Site:** https://drtolgayilmaz.github.io/column-interaction/
 
 - **Web sürümü:** [`docs/index.html`](docs/index.html). GitHub Pages ile yayınlanır, tüm hesap tarayıcıda yapılır.
 - **Masaüstü sürümü:** [`colintv5demo.py`](colintv5demo.py). Tkinter ile yazılmıştır; numpy, pandas ve matplotlib gerekir.
@@ -23,11 +25,13 @@ Dikdörtgen betonarme kolon için N–M etkileşim diyagramı (TS500 / TBDY 2018
 
 ## Kullanım (web)
 
+- Donatı her sıra için **adet, çap φ (mm) ve konum x (mm)** olarak girilir. Alan kendiliğinden hesaplanır (As = n·π·φ²/4) ve donatı, yazdıkça listenin altındaki ölçekli kesitte çizilir.
+- Grafiğin üzerinde gezinince **Kesit Durumu** bölümü o noktaya göre değişir: tarafsız eksen, birim şekil değiştirme dağılımı, eşdeğer basınç bloğu ve kuvvetler. Tıklayınca nokta sabitlenir, yeniden tıklayınca bırakılır. Dokunmatik ekranda alttaki kaydırıcı kullanılabilir.
 - Değer yazdıkça grafik kendiliğinden güncellenir. Ondalık ayırıcı olarak virgül de kullanılabilir.
-- **Excel / CSV'den oku** düğmesi başlıksız bir dosya bekler: A sütunu = As (mm²), B sütunu = x (mm), en fazla 50 satır.
+- **Excel / CSV'den oku** düğmesi şu sütunları bekler: A = adet, B = çap φ (mm), C = x (mm); en fazla 50 satır. Başlık satırı atlanır.
 - **CSV dışa aktar** N, M, c verisini, **PNG** grafiği indirir.
 
-## Yerelde çalıştırma
+## Yerelde çalıştırma (geliştirici)
 
 ```powershell
 python colintv5demo.py
@@ -41,4 +45,6 @@ Sonuçlar yalnızca bilgi amaçlıdır; tasarımda kontrol edilmelidir.
 
 ## Lisans
 
-[MIT](LICENSE) © 2026 Tolga Yilmaz
+© 2026 Tolga Yilmaz. **Tüm hakları saklıdır.** Bu yazılım açık kaynak değildir.
+
+Resmî siteyi kullanmak ve sonuçlarını kaynak göstererek paylaşmak serbesttir. Yazılı izin olmadan kod kopyalanamaz, değiştirilemez, başka yerde yayımlanamaz ve türetilmiş çalışma yapılamaz. Ayrıntılar: [LICENSE](LICENSE).
