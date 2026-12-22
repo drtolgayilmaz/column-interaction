@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # N–M Etkileşim Diyagramı v2.1 (masaüstü)
-# Copyright (c) 2026 Tolga Yilmaz. Tüm hakları saklıdır. / All rights reserved.
+# Copyright (c) 2026 Tolga Yılmaz. Tüm hakları saklıdır. / All rights reserved.
 # Yazılı izin olmadan kopyalanamaz, değiştirilemez, yeniden yayımlanamaz. Bkz. LICENSE.
 
 COMPACT_UI = True  # sol panel ve donatı bölümü daha kompakt
@@ -319,7 +319,7 @@ C_COMP, C_TENS = "#2563eb", "#dc3545"                                         # 
 class NMApp(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("N–M Etkileşim Diyagramı v2.1 (TS500 / TBDY) · © 2026 Tolga Yilmaz")
+        self.title("N–M Etkileşim Diyagramı v2.1 (TS500 / TBDY) · © 2026 Tolga Yılmaz")
         self.geometry("1240x860")
         self.minsize(1100, 700)
 
@@ -370,7 +370,7 @@ class NMApp(tk.Tk):
         ttk.Button(bf, text="Reset", command=self._reset_defaults).pack(side=tk.LEFT, padx=4)
 
         ttk.Label(left, text="N–M Etkileşim Diyagramı v2.1", font=("Segoe UI", 11, "bold")).pack(anchor="w")
-        ttk.Label(left, text="Geliştiren: Tolga Yilmaz · © 2026, tüm hakları saklıdır").pack(anchor="w", pady=(0, 4))
+        ttk.Label(left, text="Geliştiren: Tolga Yılmaz · © 2026, tüm hakları saklıdır").pack(anchor="w", pady=(0, 4))
 
         # Genel Girdiler
         gf = ttk.LabelFrame(left, text="Genel Girdiler")
@@ -887,7 +887,7 @@ class NMApp(tk.Tk):
         else:
             self.M2N_res_var.set("—")
 
-        self.ax.text(0.995, 0.015, "© 2026 Tolga Yilmaz", transform=self.ax.transAxes,
+        self.ax.text(0.995, 0.015, "© 2026 Tolga Yılmaz", transform=self.ax.transAxes,
                      ha="right", va="bottom", fontsize=8, color="0.4")
         self.ax.set_title("N–M Etkileşim Diyagramı", pad=8)
         self.ax.set_xlabel("M (kN·m)")

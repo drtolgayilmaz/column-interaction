@@ -1,6 +1,6 @@
 N–M Etkileşim Diyagramı (column-interaction)
-Yazar ve hak sahibi: Tolga Yilmaz
-Telif Hakkı (c) 2026 Tolga Yilmaz. Tüm hakları saklıdır.
+Yazar ve hak sahibi: Tolga Yılmaz
+Telif Hakkı (c) 2026 Tolga Yılmaz. Tüm hakları saklıdır.
 
 Bu metin, sürüm 2.1 ve sonrasındaki bütün dosyalar için geçerlidir: kaynak kod,
 arayüz tasarımı, çizimler, metinler ve belgeler (bundan sonra "Yazılım").
@@ -22,7 +22,7 @@ verilmeyen bütün haklar saklıdır.
 2. KAYNAK GÖSTERME ZORUNLULUĞU
    Çıktıların kullanıldığı her yayın, ders notu, rapor, sunum ve ödevde şu bilgi
    görünür biçimde yer alır:
-      Tolga Yilmaz, N–M Etkileşim Diyagramı v2.1, 2026,
+      Tolga Yılmaz, N–M Etkileşim Diyagramı v2.1, 2026,
       https://drtolgayilmaz.github.io/column-interaction/
    Grafiklerdeki yazar adı silinemez, kırpılamaz ve örtülemez.
 
@@ -51,7 +51,7 @@ verilmeyen bütün haklar saklıdır.
 5. ÖNCEKİ SÜRÜMLER
    Sürüm 2.0 kendi içindeki lisans metnine tabidir; o sürümün de tüm hakları saklıdır.
    f30cfe2 numaralı commit MIT Lisansı ile yayımlanmıştı. O sürümü edinenlerin MIT
-   hakları sürer; ancak MIT Lisansı da "Copyright (c) 2026 Tolga Yilmaz" bildiriminin
+   hakları sürer; ancak MIT Lisansı da o sürümdeki telif bildiriminin
    ve izin metninin bütün kopyalarda ve önemli bölümlerde korunmasını şart koşar.
    MIT Lisansı sürüm 2.0 ve sonrasında eklenen veya değiştirilen kod için geçerli
    değildir.
@@ -80,10 +80,10 @@ verilmeyen bütün haklar saklıdır.
 -------------------------------------------------------------------------------
 ENGLISH SUMMARY (the Turkish text above prevails)
 
-Author and copyright holder: Tolga Yilmaz. Copyright (c) 2026. All rights reserved.
+Author and copyright holder: Tolga Yılmaz. Copyright (c) 2026. All rights reserved.
 This software is NOT open source. You may use the official website free of charge for
 personal, educational and academic purposes, share its results with visible attribution
-to Tolga Yilmaz, link to it, and read the source on GitHub (including the viewing and
+to Tolga Yılmaz, link to it, and read the source on GitHub (including the viewing and
 in-GitHub forking rights granted by GitHub's Terms of Service). Without prior written
 permission you may not: copy, redistribute, re-host or embed it; modify, translate or
 adapt it, including by automated or AI tools; create derivative works; copy its
