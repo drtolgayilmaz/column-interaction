@@ -4,7 +4,11 @@
 
 Dikdörtgen betonarme kolon için N–M etkileşim diyagramı (TS500 / TBDY 2018).
 
-**Site:** https://drtolgayilmaz.github.io/column-interaction/
+## Çalıştır
+
+**https://drtolgayilmaz.github.io/column-interaction/**
+
+Kurulum gerekmez, tarayıcıda çalışır.
 
 - **Web sürümü:** [`docs/index.html`](docs/index.html). GitHub Pages ile yayınlanır, tüm hesap tarayıcıda yapılır.
 - **Masaüstü sürümü:** [`colintv5demo.py`](colintv5demo.py). Tkinter ile yazılmıştır; numpy, pandas ve matplotlib gerekir.
